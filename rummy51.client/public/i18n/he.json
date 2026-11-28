@@ -337,7 +337,6 @@
     "DisplayNameLength": "שם התצוגה חייב להיות באורך 2 עד 50 תווים",
     "DuplicateEmail": "כתובת האימייל כבר רשומה",
     "InvalidCredentials": "אימייל או סיסמה שגויים",
-    "AccountLocked": "החשבון ננעל זמנית. נסה שוב בעוד {{0}} דקות",
     "LoginNotAllowed": "לא ניתן להתחבר לחשבון הזה כרגע",
     "MalformedRequest": "הבקשה לא תקינה",
     "NetworkError": "אין חיבור לשרת. בדוק את החיבור ונסה שוב",

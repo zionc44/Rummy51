@@ -1,4 +1,3 @@
-using System.Globalization;
 using Microsoft.AspNetCore.Identity;
 using Rummy51.Application.Authentication;
 using Rummy51.Application.Authentication.Login;
@@ -12,6 +11,7 @@ internal sealed class PlayerAccountService(
     UserManager<Player> userManager,
     SignInManager<Player> signInManager,
     PlayerSignIn signIn,
+    UnknownAddressLockout unknownAddresses,
     TimeProvider timeProvider) : IPlayerAccountService
 {
     public async Task<Result<PlayerSummary>> RegisterAsync(
@@ -37,7 +37,9 @@ internal sealed class PlayerAccountService(
 
         if (player is null)
         {
-            return InvalidCredentials;
+            return unknownAddresses.IsLockedOutAfterFailure(request.Email)
+                ? TooManyAttempts
+                : InvalidCredentials;
         }
 
         var attempt = await signInManager.CheckPasswordSignInAsync(
@@ -47,7 +49,7 @@ internal sealed class PlayerAccountService(
 
         if (!attempt.Succeeded)
         {
-            return await RejectionFor(attempt, player);
+            return RejectionFor(attempt);
         }
 
         await signIn.IssueAsync(player, request.RememberMe);
@@ -112,31 +114,22 @@ internal sealed class PlayerAccountService(
             IdentityErrors.From(deduplicated, userManager.Options.Password));
     }
 
-    private async Task<Result<PlayerSummary>> RejectionFor(SignInResult attempt, Player player) =>
+    // An unknown address answers as a wrong password does, and is locked out
+    // as an account is: telling them apart reveals which addresses are
+    // registered. So a lockout says neither "account" nor for how long.
+    private static Result<PlayerSummary> RejectionFor(SignInResult attempt) =>
         attempt switch
         {
-            { IsLockedOut: true } => Result<PlayerSummary>.Fail(
-                FailureKind.Unauthorized,
-                Error.With("AccountLocked", await MinutesLockedAsync(player))),
+            { IsLockedOut: true } => TooManyAttempts,
             { IsNotAllowed: true } => Result<PlayerSummary>.Fail(
                 FailureKind.Unauthorized,
                 new Error("LoginNotAllowed")),
-            // An unknown address and a wrong password give the same answer.
-            // Telling them apart would reveal which addresses are registered.
             _ => InvalidCredentials
         };
-
-    private async Task<string> MinutesLockedAsync(Player player)
-    {
-        var lockoutEnd = await userManager.GetLockoutEndDateAsync(player);
-        var now = timeProvider.GetUtcNow();
-
-        // Round up, and never report zero: "locked for 0 minutes" reads as a bug.
-        return Number(Math.Max(1, (int)Math.Ceiling(((lockoutEnd ?? now) - now).TotalMinutes)));
-    }
 
     private static Result<PlayerSummary> InvalidCredentials =>
         Result<PlayerSummary>.Fail(FailureKind.Unauthorized, new Error("InvalidCredentials"));
 
-    private static string Number(int value) => value.ToString(CultureInfo.InvariantCulture);
+    private static Result<PlayerSummary> TooManyAttempts =>
+        Result<PlayerSummary>.Fail(FailureKind.TooManyRequests, new Error("TooManyRequests"));
 }

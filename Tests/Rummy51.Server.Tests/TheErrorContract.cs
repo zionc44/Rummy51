@@ -177,6 +177,7 @@ public class TheErrorContract(TheServer server) : IClassFixture<TheServer>
     [InlineData(FailureKind.Validation, HttpStatusCode.BadRequest, "ValidationFailed")]
     [InlineData(FailureKind.Conflict, HttpStatusCode.Conflict, "Conflict")]
     [InlineData(FailureKind.Unauthorized, HttpStatusCode.Unauthorized, "Unauthorized")]
+    [InlineData(FailureKind.TooManyRequests, HttpStatusCode.TooManyRequests, "TooManyRequests")]
     public async Task The_reason_it_failed_picks_the_status_that_says_the_same(
         FailureKind kind, HttpStatusCode status, string title)
     {

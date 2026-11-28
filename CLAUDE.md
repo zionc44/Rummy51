@@ -251,7 +251,12 @@ who is signed in.
   account. Both change once there is a mail sender.
 - Role tables exist, unused. `PhoneNumber` inherited, unused.
 - `InvalidCredentials` covers both an unknown address and a wrong password:
-  distinguishing them reveals which addresses are registered.
+  distinguishing them reveals which addresses are registered. For the same
+  reason an account locked out answers `TooManyRequests`, the code the rate
+  limit uses, and an unknown address is locked out after as many failures
+  (`UnknownAddressLockout`). Registration still reveals it, as
+  `DuplicateEmail`, until a mail sender can answer by mail instead; and an
+  unknown address answers faster, since no password is hashed for it.
 
 ## Error contract
 
@@ -562,8 +567,9 @@ registration — it cannot require a credential, so that and the rate limit
 are its only protection — and a mail sender, which unblocks password reset,
 email confirmation and changing an address.
 
-All four suites are written, a sitting at a time. `dotnet test` runs 323
-of them - 179 over the rules, 106 over the tables and 38 over the pipeline
+All four suites are written, a sitting at a time. `dotnet test` runs 329
+of them - 179 over the rules, 111 over the tables and the lockout, and 39
+over the pipeline
 - and `npm test` 142 more over the client's `core/`. Every test is named
 after the rule it holds the code to. The server's suites live under
 `Tests/`, one folder per project held; the client's live beside what they

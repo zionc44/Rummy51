@@ -337,7 +337,6 @@
     "DisplayNameLength": "The display name must be 2 to 50 characters",
     "DuplicateEmail": "That email address is already registered",
     "InvalidCredentials": "Wrong email or password",
-    "AccountLocked": "The account is locked. Try again in {{0}} minutes",
     "LoginNotAllowed": "This account cannot sign in right now",
     "MalformedRequest": "The request was not valid",
     "NetworkError": "No connection to the server. Check your connection and try again",

@@ -296,6 +296,13 @@ is by the address Caddy forwards, which is why `UseRateLimiter` comes after
 purpose: a mobile carrier puts many phones behind one address. Google
 sign-in is not counted; it already asks for a Google account.
 
+Signing in no longer says whether an address is registered. An account
+locked after five wrong passwords answers `TooManyRequests`, as the rate
+limit does, and an address with no account is locked out after five as
+well - in memory, so a restart forgets those and not the accounts' own,
+and for a few minutes after each deployment the two answer apart.
+Registering still tells, as "already registered".
+
 ~~**Secrets.**~~ Settled: they are in `deploy/.env` on the server and
 nowhere else. The database password there was generated there, and is not
 the local one in `appsettings.Development.json`. **This repository is

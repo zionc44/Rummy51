@@ -51,6 +51,8 @@ public static class DependencyInjection
         // pin the clock.
         services.TryAddSingleton(TimeProvider.System);
 
+        services.AddMemoryCache();
+        services.AddSingleton<UnknownAddressLockout>();
         services.AddScoped<PlayerSignIn>();
         services.AddScoped<IPlayerAccountService, PlayerAccountService>();
         services.AddScoped<IExternalLoginService, ExternalLoginService>();

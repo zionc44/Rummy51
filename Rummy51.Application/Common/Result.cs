@@ -8,7 +8,8 @@ public enum FailureKind
 {
     Validation,
     Conflict,
-    Unauthorized
+    Unauthorized,
+    TooManyRequests
 }
 
 /// <summary>

@@ -16,6 +16,7 @@ internal static class FailedResult
         {
             FailureKind.Conflict => (StatusCodes.Status409Conflict, "Conflict"),
             FailureKind.Unauthorized => (StatusCodes.Status401Unauthorized, "Unauthorized"),
+            FailureKind.TooManyRequests => (StatusCodes.Status429TooManyRequests, "TooManyRequests"),
             _ => (StatusCodes.Status400BadRequest, "ValidationFailed")
         };
 
