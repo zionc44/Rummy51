@@ -203,10 +203,12 @@ first deal over until somebody can force a redeal under 12.9, which is one
 deal in about a hundred and twenty and so is the same problem; it costs a
 few milliseconds and the deal it settles on is a shuffle like any other.
 
-Running it anywhere other than this machine is
-[`docs/hosting.md`](docs/hosting.md) — what the in-memory tables decide
-about where it can live, what that costs, and the five things that have to
-be true before a first deployment.
+It also runs at https://playrummy51.com, since 28 November 2026.
+[`docs/hosting.md`](docs/hosting.md) says on what and how it is updated,
+what the in-memory tables decide about where it can live, and which of the
+five things that had to come first still have not. What runs there is
+`Dockerfile` and `deploy/`; the secrets are in a `.env` on the server and
+nowhere in this repository.
 
 ## Database
 
@@ -337,6 +339,12 @@ failures as the same codes, so one table and one component serve both.
 A session is restored before the first render (`provideAppInitializer`), and
 guards run both ways — signed out away from `/lobby`, signed in away from the
 forms.
+
+Nothing of the app opens in a tab of its own once somebody is signed in.
+Every tab is a connection to the hub and an account is allowed one, so the
+new tab takes it over and the old one is told it was signed in elsewhere -
+at a table, that hands the hand to 3.6. Whatever has to be read without
+leaving a page opens over it, as the rules do.
 
 ## The game
 

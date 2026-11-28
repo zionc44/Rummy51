@@ -10,6 +10,38 @@ blog figure that was later checked against a console was out by a factor
 of nearly three, which is how the recommendation here came to change. Treat
 an unread figure as something to check and not as a number.
 
+## Where it runs now
+
+Since 28 November 2026 the game is at https://playrummy51.com, on the
+Contabo Cloud VPS 4 recommended below - bought for twelve months rather
+than one, which was the owner's call. Ubuntu 24.04, Docker from Docker's
+own repository, and nothing else installed by hand.
+
+- SSH takes keys and nothing else (`/etc/ssh/sshd_config.d/00-keys-only.conf`).
+  The root password still opens the console in Contabo's panel, which is
+  the way back in if every key is lost, and a key for a new machine is
+  added through the same panel, behind its two-factor login.
+- `ufw` lets in 22, 80 and 443, the last over UDP as well for HTTP/3.
+  Docker writes its own firewall rules ahead of ufw's, which is why the
+  database is published on loopback alone.
+- The domain is registered at Cloudflare and its DNS is kept there, the
+  records grey - DNS only - so that Caddy holds the certificate and
+  Cloudflare never sees the traffic. Cloudflare's Email Routing forwards
+  `privacy@` to a personal mailbox and drops every other address.
+- The repository is cloned to `/opt/rummy51`. Beside the compose file,
+  `deploy/.env` holds the database password, generated on the machine, and
+  the Google keys: the one file there that is not in the repository.
+- DBeaver reaches the database through an SSH tunnel to `localhost:5432`,
+  as user and database `rummy51`.
+- No automatic backup yet, by decision: there was nothing worth keeping. A
+  dump taken through DBeaver has been restored, which is the part that
+  matters.
+
+Found on the way: `postgres:18` follows the newest minor release, and 18.7
+writes a column option that 18.6 refuses, so a dump from the server would
+not restore on a laptop still on 18.6. The machine a dump is restored on
+has to be at least the server's minor version.
+
 ## What decides it
 
 ```csharp
@@ -242,22 +274,27 @@ close to what this document said before any of its prices had been checked
 
 ## What has to be true first
 
-These are not costs and they come before any of it.
+These are not costs and they came before any of it. Three are settled and
+two were let through on purpose, for a site still played among friends.
 
-**There is no mail sender.** Which is why `EmailConfirmed` is set at
-registration and why there is no password reset - and in production a typo
-in a password strands an account for good.
+**There is no mail sender.** Still open. Which is why `EmailConfirmed` is
+set at registration and why there is no password reset - and in production
+a typo in a password strands an account for good.
 
-**Registration has no rate limit and no CAPTCHA.** It cannot require a
-credential, so those are its only protection, and a public URL collects
-bots.
+**Registration has no rate limit and no CAPTCHA.** Still open, and more
+pressing since the Google sign-in was published to everybody. It cannot
+require a credential, so those are its only protection, and a public URL
+collects bots.
 
-**Secrets.** The database password lives in
-`appsettings.Development.json` and the Google client secret under
-`Secret/`. On a server they belong in environment variables or the host's
-secret store. **This repository is public.**
+~~**Secrets.**~~ Settled: they are in `deploy/.env` on the server and
+nowhere else. The database password there was generated there, and is not
+the local one in `appsettings.Development.json`. **This repository is
+public**, which is the whole reason for both halves of that.
 
-**Google needs a redirect URI** registered for the real domain.
+~~**Google needs a redirect URI**~~ Settled: registered, and the app
+published, which needed a home page and a privacy policy on the domain.
+No logo was uploaded to it, since one sends the app to a review that takes
+days.
 
 ~~**`Program.cs` calls `UseHttpsRedirection` and has no
 `UseForwardedHeaders`.**~~ Settled: it believes Caddy's forwarded headers
@@ -266,6 +303,16 @@ TLS forwards `http`, the application redirects to `https`, and the browser
 goes round that for ever.
 
 ## How to deploy
+
+Today, by hand, over SSH:
+
+```bash
+cd /opt/rummy51 && git pull && cd deploy && docker compose up -d --build
+```
+
+It builds on the production machine, and like every deployment it empties
+the room. What follows is where this is meant to go, and it waits on
+branches and versions that the project does not keep yet.
 
 Configuration lives in the repository, not on the server. Deployment runs
 from GitHub Actions on a push rather than from anybody's laptop. SSH is for
