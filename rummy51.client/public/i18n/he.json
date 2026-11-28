@@ -342,6 +342,7 @@
     "MalformedRequest": "הבקשה לא תקינה",
     "NetworkError": "אין חיבור לשרת. בדוק את החיבור ונסה שוב",
     "UnexpectedError": "משהו השתבש. נסה שוב",
+    "TooManyRequests": "יותר מדי ניסיונות. נסה שוב בעוד כמה דקות",
     "ExternalLoginUnavailable": "תהליך ההתחברות פג. נסה שוב",
     "ExternalLoginWithoutEmail": "חשבון הגוגל לא מספק כתובת אימייל",
     "SessionExpired": "ההתחברות פגה. היכנס שוב",

@@ -7,6 +7,7 @@ using Rummy51.Infrastructure.Persistence;
 using Rummy51.Server.Authentication;
 using Rummy51.Server.Errors;
 using Rummy51.Server.Hubs;
+using Rummy51.Server.RateLimiting;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -20,6 +21,7 @@ builder.Services.AddControllers().AddJsonOptions(options =>
         new JsonStringEnumConverter(JsonNamingPolicy.CamelCase)));
 builder.Services.AddInfrastructure(builder.Configuration, builder.Environment.IsDevelopment());
 builder.Services.AddCookieAuthentication(builder.Configuration);
+builder.Services.AddAccountRateLimits(builder.Configuration);
 builder.Services.AddSignalR().AddJsonProtocol(options =>
     // Enums cross as their names, not their ordinals: a client switching on
     // "inGame" keeps working when a value is inserted above it.
@@ -93,6 +95,10 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+// Counts by address, so it has to come after UseForwardedHeaders: before it,
+// every request is Caddy's and every player would share one count.
+app.UseRateLimiter();
 
 app.UseAuthentication();
 app.UseAuthorization();

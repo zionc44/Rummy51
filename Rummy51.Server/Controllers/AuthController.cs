@@ -1,9 +1,11 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using Rummy51.Application.Authentication;
 using Rummy51.Application.Authentication.Login;
 using Rummy51.Application.Authentication.Register;
 using Rummy51.Server.Errors;
+using Rummy51.Server.RateLimiting;
 
 namespace Rummy51.Server.Controllers;
 
@@ -12,9 +14,11 @@ namespace Rummy51.Server.Controllers;
 public class AuthController(IPlayerAccountService accounts) : ControllerBase
 {
     [HttpPost("register")]
+    [EnableRateLimiting(AccountRateLimits.Registration)]
     [ProducesResponseType<PlayerSummary>(StatusCodes.Status201Created)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status400BadRequest)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status409Conflict)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status429TooManyRequests)]
     public async Task<IActionResult> Register(
         RegisterPlayerRequest request,
         CancellationToken cancellationToken)
@@ -28,9 +32,11 @@ public class AuthController(IPlayerAccountService accounts) : ControllerBase
 
     /// <summary>Signs in and issues the authentication cookie.</summary>
     [HttpPost("login")]
+    [EnableRateLimiting(AccountRateLimits.SignIn)]
     [ProducesResponseType<PlayerSummary>(StatusCodes.Status200OK)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status400BadRequest)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status429TooManyRequests)]
     public async Task<IActionResult> Login(
         LoginRequest request,
         CancellationToken cancellationToken)

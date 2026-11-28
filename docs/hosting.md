@@ -281,10 +281,20 @@ two were let through on purpose, for a site still played among friends.
 set at registration and why there is no password reset - and in production
 a typo in a password strands an account for good.
 
-**Registration has no rate limit and no CAPTCHA.** Still open, and more
-pressing since the Google sign-in was published to everybody. It cannot
-require a credential, so those are its only protection, and a public URL
-collects bots.
+**Registration has no CAPTCHA.** Still open, and more pressing since the
+Google sign-in was published to everybody. It cannot require a
+credential, so a CAPTCHA and a rate limit are its only protection, and a
+public URL collects bots.
+
+The rate limit is in. One address may register ten times an hour and sign
+in with a password ten times in five minutes, counted apart; the numbers
+are `RateLimits` in `appsettings.json`. A refusal is a 429 in the error
+contract's shape, coded `TooManyRequests`, with a `Retry-After`. The count
+is by the address Caddy forwards, which is why `UseRateLimiter` comes after
+`UseForwardedHeaders` - before it, every request is Caddy's - and
+`AtTheDoor` fails if the two change places. The limits are generous on
+purpose: a mobile carrier puts many phones behind one address. Google
+sign-in is not counted; it already asks for a Google account.
 
 ~~**Secrets.**~~ Settled: they are in `deploy/.env` on the server and
 nowhere else. The database password there was generated there, and is not

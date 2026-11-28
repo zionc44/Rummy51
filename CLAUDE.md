@@ -553,13 +553,17 @@ That leaves one rule held to by nobody, and on purpose. 7.5 says nobody
 has to take the finishing card, which is a permission and has nothing to
 enforce. It is the whole of what `rule-links.js` names.
 
-Still open around it: the Google link on the account page; rate limiting and
-CAPTCHA on registration — it cannot require a credential, so those are its
-only protection — and a mail sender, which unblocks password reset, email
-confirmation and changing an address.
+Registration and signing in with a password are rate limited by address,
+from `RateLimits` in configuration, and a refusal is a 429 in the error
+contract's shape.
 
-All four suites are written, a sitting at a time. `dotnet test` runs 318
-of them - 179 over the rules, 106 over the tables and 33 over the pipeline
+Still open around it: the Google link on the account page; a CAPTCHA on
+registration — it cannot require a credential, so that and the rate limit
+are its only protection — and a mail sender, which unblocks password reset,
+email confirmation and changing an address.
+
+All four suites are written, a sitting at a time. `dotnet test` runs 323
+of them - 179 over the rules, 106 over the tables and 38 over the pipeline
 - and `npm test` 142 more over the client's `core/`. Every test is named
 after the rule it holds the code to. The server's suites live under
 `Tests/`, one folder per project held; the client's live beside what they

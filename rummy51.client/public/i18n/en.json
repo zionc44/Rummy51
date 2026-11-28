@@ -342,6 +342,7 @@
     "MalformedRequest": "The request was not valid",
     "NetworkError": "No connection to the server. Check your connection and try again",
     "UnexpectedError": "Something went wrong. Please try again",
+    "TooManyRequests": "Too many attempts. Please try again in a few minutes",
     "ExternalLoginUnavailable": "That sign-in attempt expired. Please try again",
     "ExternalLoginWithoutEmail": "That Google account does not provide an email address",
     "SessionExpired": "Your session has expired. Sign in again",
