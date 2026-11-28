@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" font-family="Heebo, Arial, Helvetica, sans-serif" font-weight="700">
+  <rect width="180" height="180" rx="36" fill="#064e3b"/>
+  <g transform="translate(90 123.6) scale(0.74)">
+    <g transform="rotate(-20)">
+      <rect x="-36" y="-135" width="72" height="100" rx="8" fill="#f8fafc" stroke="#064e3b" stroke-width="2"/>
+      <text x="-29" y="-113" font-size="18" fill="#111827">A</text>
+      <path transform="translate(-24 -98) scale(0.09)" fill="#111827" d="M0,-64 C30,-28 62,-12 62,16 C62,42 34,52 12,38 L20,64 L-20,64 L-12,38 C-34,52 -62,42 -62,16 C-62,-12 -30,-28 0,-64 Z"/>
+    </g>
+    <g>
+      <rect x="-36" y="-135" width="72" height="100" rx="8" fill="#f8fafc" stroke="#064e3b" stroke-width="2"/>
+      <text x="-29" y="-113" font-size="18" fill="#dc2626">A</text>
+      <polygon points="-24,-105 -19,-98 -24,-91 -29,-98" fill="#dc2626"/>
+    </g>
+    <g transform="rotate(20)">
+      <rect x="-36" y="-135" width="72" height="100" rx="8" fill="#f8fafc" stroke="#064e3b" stroke-width="2"/>
+      <text x="-29" y="-113" font-size="18" fill="#dc2626">A</text>
+      <path transform="translate(-24 -97) scale(0.45)" fill="#dc2626" d="M0,8 C-14,-4 -10,-14 -4,-14 C-1,-14 0,-11 0,-10 C0,-11 1,-14 4,-14 C10,-14 14,-4 0,8 Z"/>
+      <path transform="translate(2 -74) scale(1.5)" fill="#dc2626" d="M0,8 C-14,-4 -10,-14 -4,-14 C-1,-14 0,-11 0,-10 C0,-11 1,-14 4,-14 C10,-14 14,-4 0,8 Z"/>
+    </g>
+  </g>
+  <text x="92" y="129" text-anchor="middle" letter-spacing="4" font-size="15" fill="#a7f3d0">RUMMY</text>
+  <text x="90" y="159.4" text-anchor="middle" font-size="32" fill="#f8fafc">51</text>
+</svg>
