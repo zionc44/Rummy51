@@ -567,8 +567,8 @@ registration — it cannot require a credential, so that and the rate limit
 are its only protection — and a mail sender, which unblocks password reset,
 email confirmation and changing an address.
 
-All four suites are written, a sitting at a time. `dotnet test` runs 329
-of them - 179 over the rules, 111 over the tables and the lockout, and 39
+All four suites are written, a sitting at a time. `dotnet test` runs 332
+of them - 179 over the rules, 111 over the tables and the lockout, and 42
 over the pipeline
 - and `npm test` 142 more over the client's `core/`. Every test is named
 after the rule it holds the code to. The server's suites live under

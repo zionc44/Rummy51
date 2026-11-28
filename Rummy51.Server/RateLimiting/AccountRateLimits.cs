@@ -49,7 +49,7 @@ internal static class AccountRateLimits
         // forwarded headers put there. Only the test host has none, and a
         // single bucket shared by every request it makes would trip suites
         // that have nothing to do with this.
-        var address = context.Connection.RemoteIpAddress?.ToString();
+        var address = context.Connection.RemoteIpAddress;
         if (address is null)
         {
             return RateLimitPartition.GetNoLimiter(string.Empty);
@@ -58,7 +58,7 @@ internal static class AccountRateLimits
         var allowance = allowanceOf(
             context.RequestServices.GetRequiredService<IOptionsMonitor<RateLimitSettings>>().CurrentValue);
 
-        return RateLimitPartition.GetFixedWindowLimiter(address, _ => new FixedWindowRateLimiterOptions
+        return RateLimitPartition.GetFixedWindowLimiter(AddressBlock.Of(address), _ => new FixedWindowRateLimiterOptions
         {
             PermitLimit = allowance.PermitLimit,
             Window = TimeSpan.FromMinutes(allowance.WindowMinutes),

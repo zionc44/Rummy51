@@ -296,6 +296,12 @@ is by the address Caddy forwards, which is why `UseRateLimiter` comes after
 purpose: a mobile carrier puts many phones behind one address. Google
 sign-in is not counted; it already asks for a Google account.
 
+The site answers over IPv6 as well, and there an address is not a
+requester: whoever holds one holds the /64 around it and can take any
+address in it, a fresh one each request. So IPv6 is counted by its /64,
+and IPv4 by the address. A home line given a /56 still has 256 of them,
+which is a limit and not none.
+
 Signing in no longer says whether an address is registered. An account
 locked after five wrong passwords answers `TooManyRequests`, as the rate
 limit does, and an address with no account is locked out after five as

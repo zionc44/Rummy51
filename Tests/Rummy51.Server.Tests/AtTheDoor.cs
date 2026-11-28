@@ -73,6 +73,37 @@ public class AtTheDoor(TheServer server) : IClassFixture<TheServer>
         Assert.Equal(HttpStatusCode.Created, (await Knocking(Register, "198.51.100.23")).StatusCode);
     }
 
+    /// <summary>
+    /// Whoever holds an IPv6 address holds the /64 around it and can take any
+    /// address in it, so counting addresses would count nobody.
+    /// </summary>
+    [Fact]
+    public async Task Every_ipv6_address_in_one_64_is_the_same_knocker()
+    {
+        await Knocking(Register, "2001:db8:1:2::1");
+        await Knocking(Register, "2001:db8:1:2:aaaa:bbbb:cccc:dddd");
+
+        Assert.Equal(HttpStatusCode.TooManyRequests, (await Knocking(Register, "2001:db8:1:2::ffff")).StatusCode);
+    }
+
+    [Fact]
+    public async Task While_the_next_64_is_somebody_else()
+    {
+        await Knocking(Register, "2001:db8:1:2::1");
+        await Knocking(Register, "2001:db8:1:2::2");
+
+        Assert.Equal(HttpStatusCode.Created, (await Knocking(Register, "2001:db8:1:3::1")).StatusCode);
+    }
+
+    [Fact]
+    public async Task An_ipv4_address_written_as_ipv6_is_still_itself()
+    {
+        await Knocking(Register, Somebody);
+        await Knocking(Register, $"::ffff:{Somebody}");
+
+        Assert.Equal(HttpStatusCode.TooManyRequests, (await Knocking(Register, Somebody)).StatusCode);
+    }
+
     [Fact]
     public async Task Registering_and_signing_in_are_counted_apart()
     {
