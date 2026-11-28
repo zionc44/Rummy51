@@ -26,10 +26,17 @@
         {{ 'profile.account' | translate }}
       </a>
 
+      <button type="button" role="menuitem" class="profile__item" (click)="showRules(rules)">
+        <app-icon-book class="profile__icon" />
+        {{ 'common.rules' | translate }}
+      </button>
+
       <button type="button" role="menuitem" class="profile__item" (click)="logout()">
         <app-icon-logout class="profile__icon" />
         {{ 'auth.logout' | translate }}
       </button>
     </div>
   }
+
+  <app-rules-dialog #rules />
 }

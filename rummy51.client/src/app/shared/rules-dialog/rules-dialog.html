@@ -1,0 +1,28 @@
+<dialog #dialog class="rules" [attr.aria-label]="'rules.title' | translate">
+  <div class="rules__panel">
+    <header class="rules__head">
+      <h2 class="rules__title">{{ 'rules.title' | translate }}</h2>
+      <button
+        type="button"
+        class="rules__close"
+        [attr.aria-label]="'common.close' | translate"
+        (click)="close()"
+      >
+        <app-icon-close />
+      </button>
+    </header>
+
+    <p class="rules__intro">{{ 'rules.intro' | translate }}</p>
+
+    @for (chapter of chapters; track chapter) {
+      <section>
+        <h3 class="rules__heading">{{ 'rules.' + chapter + '.title' | translate }}</h3>
+        <ul class="rules__points">
+          @for (point of points('rules.' + chapter + '.points' | translate); track $index) {
+            <li>{{ point }}</li>
+          }
+        </ul>
+      </section>
+    }
+  </div>
+</dialog>

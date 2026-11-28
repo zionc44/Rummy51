@@ -62,10 +62,21 @@
   }
 }
 
-.landing__privacy {
+.landing__links {
+  display: flex;
+  gap: 1.5rem;
   margin-block-start: 2rem;
+}
+
+.landing__link {
+  border: 0;
+  background: none;
+  padding: 0;
   color: var(--text-muted);
+  font: inherit;
   font-size: 0.875rem;
+  text-decoration: underline;
+  cursor: pointer;
 }
 
 // Stacked and full width on a phone, side by side once there is room.

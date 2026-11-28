@@ -42,10 +42,114 @@
       "body": "Questions about this policy and requests for deletion:"
     }
   },
+  "rules": {
+    "title": "How to play",
+    "intro": "Rummy 51 is played with two packs. The aim: to lay every card in your hand on the table in runs and sets, and throw the last one.",
+    "deck": {
+      "title": "The deck and what cards are worth",
+      "points": [
+        "Two ordinary packs, 104 cards, and 0, 2 or 4 jokers, as chosen when the table was opened.",
+        "An ace is always worth 11, in A-2-3 as well. Pictures (J, Q, K) are worth 10, and every other card its number.",
+        "A joker on the table is worth the card it stands for. A joker still in a hand when the hand ends is worth 20."
+      ]
+    },
+    "deal": {
+      "title": "The deal",
+      "points": [
+        "The first dealer is drawn at random, and the deal moves on one seat every hand.",
+        "The player before the dealer cuts the deck. The card it stops on is the finishing card, and it stays face up beside the deck.",
+        "If the cut finds a joker, it goes to the cutter, face up for everybody to see, in place of one of the cards they would have been dealt.",
+        "The player after the dealer gets 15 cards and everybody else 14."
+      ]
+    },
+    "turn": {
+      "title": "A turn",
+      "points": [
+        "The player after the dealer opens: they take no card and only throw one - and may lay cards on the table first.",
+        "From then on each player in turn takes the top card of the discard pile (the last one thrown) or of the stock, may lay cards on the table, and ends by throwing a card.",
+        "A card taken from the discard pile has to go down on the table that same turn.",
+        "When the stock runs out, the thrown cards are shuffled and become the stock. The card thrown last stays on the pile.",
+        "A turn not played in time is taken back, and a card off the stock is thrown in the player's place."
+      ]
+    },
+    "melds": {
+      "title": "Runs and sets",
+      "points": [
+        "A run: three or more cards of one suit, in ascending order. For example 7-8-9 of hearts.",
+        "A set: three or four cards of one rank, each of a different suit. For example three queens.",
+        "The ace can open a run (A-2-3) or close one (Q-K-A), but not join the two ends: K-A-2 is not a run.",
+        "A joker can stand for any card in a run or a set."
+      ]
+    },
+    "down": {
+      "title": "Going down",
+      "points": [
+        "The first time you put cards on the table is called going down. That turn you have to lay at least 51 points, and among them a clean run: three cards in order at least, with no joker.",
+        "The clean run can be part of a longer run with a joker in it, and then only its clean part counts toward the 51. For example 6-7-8-joker-10 with three tens comes to exactly 51.",
+        "The 51 is counted over everything laid in the turn, not over each run on its own. A turn cannot end on a going down short of 51: take it back, or add to it until it gets there.",
+        "Only a player who has gone down may add cards to the runs and sets on the table, their own or anybody else's. Going down and adding in the same turn is fine.",
+        "A player who has gone down may also buy a joker off the table with the card it stands for. A joker comes out of a set only when the set is made up to four. A bought joker has to go back on the table that same turn."
+      ]
+    },
+    "finish": {
+      "title": "Going out",
+      "points": [
+        "You go out by throwing your last card, and whoever does it wins the hand.",
+        "There always has to be a card left to throw: you cannot lay your whole hand on the table.",
+        "In the first round nobody may go out before every other player has had a turn.",
+        "Rummy: going out having laid every card from your own hand in runs and sets of your own - adding nothing to anything already on the table, and buying no joker."
+      ]
+    },
+    "finishingCard": {
+      "title": "The finishing card",
+      "points": [
+        "On your turn you may take the finishing card instead of a card from the stock or the pile. Taking it is a promise to end the hand that turn.",
+        "The condition is the same as rummy: the whole hand goes down in runs and sets of your own cards only. A player who has already gone down cannot take it.",
+        "If you cannot finish, the turn is taken back and the card goes back where it was. Nobody has to take it."
+      ]
+    },
+    "scoring": {
+      "title": "Scoring",
+      "points": [
+        "The winner of a hand takes minus 30.",
+        "Everybody else takes what the cards left in their hand are worth. Anybody who never went down takes 100, whatever they are holding.",
+        "A hand redealt with everybody's agreement counts double, and so does a hand won by rummy or with the finishing card - for the winner and everybody else alike. Both together make x4, which is the most.",
+        "At the end of a hand the players are placed by score, lowest first. The same score is the same place."
+      ]
+    },
+    "redeal": {
+      "title": "A redeal",
+      "points": [
+        "On your turn, after taking a card and before laying anything, you may offer the table a redeal.",
+        "Everybody has to agree, and one refusal ends it. Not answering in time is agreeing. Each player may offer at most once a hand.",
+        "In a redeal everything on the table goes back to whoever laid it, each player keeps 3 cards of their choice, and the rest is shuffled and dealt again. It is the same hand, with the same dealer.",
+        "Four pairs: a player dealt four pairs of identical cards, same rank and same suit, may force a redeal until the end of their own first turn. A forced redeal does not double."
+      ]
+    },
+    "modes": {
+      "title": "Kinds of game",
+      "points": [
+        "Single hand: a game of one hand.",
+        "Survival: hand after hand. A player whose running total reaches the points set when the table was opened is out at the end of that hand, and the last one left wins.",
+        "Series: a fixed number of hands, set when the table was opened. The lowest running total wins, and a tie at the top is a shared win.",
+        "In a series some hands count double or four times over from the start, by where they fall in it, and the score pad marks them from the first deal. An agreed redeal doubles the hand it was made in, or, if that hand already counts more, the next single hand. Rummy and the finishing card double on top of all that, up to x8.",
+        "When a game ends, everybody is asked whether to play again at the same table."
+      ]
+    },
+    "leaving": {
+      "title": "Leaving",
+      "points": [
+        "A player who leaves a game in the middle - by closing the page, going to the lobby or losing the connection - has their hand played for them, and the results are recorded against them. They can come back to the table at any moment.",
+        "A seat is held until the game ends, and nobody joins in the middle."
+      ]
+    }
+  },
   "common": {
     "cancel": "Cancel",
     "ok": "OK",
-    "back": "Back"
+    "back": "Back",
+    "rules": "Rules",
+    "close": "Close"
   },
   "language": {
     "switch": "Change language"

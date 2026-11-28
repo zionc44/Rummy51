@@ -2,9 +2,11 @@ import { ChangeDetectionStrategy, Component, ElementRef, inject, signal } from '
 import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { AuthService } from '../../core/auth/auth-service';
+import { IconBook } from '../icons/icon-book/icon-book';
 import { IconLogout } from '../icons/icon-logout/icon-logout';
 import { IconUser } from '../icons/icon-user/icon-user';
 import { PlayerAvatar } from '../player-avatar/player-avatar';
+import { RulesDialog } from '../rules-dialog/rules-dialog';
 
 /**
  * The signed-in player in the header: their picture, and behind it the few
@@ -12,7 +14,7 @@ import { PlayerAvatar } from '../player-avatar/player-avatar';
  */
 @Component({
   selector: 'app-profile-menu',
-  imports: [RouterLink, TranslatePipe, IconLogout, IconUser, PlayerAvatar],
+  imports: [RouterLink, TranslatePipe, IconBook, IconLogout, IconUser, PlayerAvatar, RulesDialog],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './profile-menu.html',
   styleUrl: './profile-menu.scss',
@@ -35,6 +37,11 @@ export class ProfileMenu {
 
   protected close(): void {
     this.open.set(false);
+  }
+
+  protected showRules(rules: RulesDialog): void {
+    this.close();
+    rules.open();
   }
 
   protected logout(): void {

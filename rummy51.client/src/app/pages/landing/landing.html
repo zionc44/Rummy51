@@ -18,6 +18,11 @@
       <a routerLink="/login" class="btn-ghost">{{ 'landing.login' | translate }}</a>
     </div>
 
-    <a routerLink="/privacy" class="landing__privacy">{{ 'landing.privacy' | translate }}</a>
+    <div class="landing__links">
+      <button type="button" class="landing__link" (click)="rules.open()">{{ 'common.rules' | translate }}</button>
+      <a routerLink="/privacy" class="landing__link">{{ 'landing.privacy' | translate }}</a>
+    </div>
+
+    <app-rules-dialog #rules />
   </main>
 </app-page-shell>

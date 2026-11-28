@@ -1,0 +1,72 @@
+.rules {
+  inline-size: min(42rem, 100% - 2 * var(--page-gutter));
+  max-inline-size: none;
+  max-block-size: 85dvh;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--felt-900);
+  color: var(--text);
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+
+  &::backdrop {
+    background: rgb(2 44 34 / 0.85);
+  }
+}
+
+.rules__panel {
+  padding-inline: 1.5rem;
+  padding-block-end: 1.5rem;
+  line-height: 1.7;
+}
+
+// Stays in sight while the rules scroll under it, so closing never means
+// scrolling back up first.
+.rules__head {
+  position: sticky;
+  inset-block-start: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: var(--felt-900);
+  padding-block: 1rem 0.5rem;
+}
+
+.rules__title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 900;
+}
+
+.rules__close {
+  display: flex;
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  font-size: 1.5rem;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--text);
+  }
+}
+
+.rules__intro {
+  margin-block-start: 0;
+  color: var(--text-muted);
+}
+
+.rules__heading {
+  margin-block: 1.5rem 0.5rem;
+  font-size: 1.125rem;
+}
+
+.rules__points {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding-inline-start: 1.25rem;
+}

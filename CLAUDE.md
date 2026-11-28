@@ -356,6 +356,12 @@ beside `worth.ts`) are checkable rather than promised because both suites
 assert rule 5.3's own worked examples, card for card: the first run of them
 found `isMeld` on the client missing its minimum length.
 
+There is one more copy, and nothing checks it. `shared/rules-dialog` tells
+a player the same rules short, in both languages, under `rules.` in the
+translation files - a second telling on purpose, since `rules.md` is
+English and written to be enforced rather than learned. A rule changed in
+`rules.md` is a rule to look for there.
+
 ## State of play
 
 Done: project layout, player table, error contract, Swagger at `/swagger`,
