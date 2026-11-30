@@ -36,6 +36,10 @@ public sealed partial class Hand
         tookTheFinishingCard[seat] |= from == DrawnFrom.Finishing;
         turn.Took(number, from);
 
+        // The turn before this one is read until this one begins, and this
+        // is where it begins.
+        justLaid.Clear();
+
         return true;
     }
 

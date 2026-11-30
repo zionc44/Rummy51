@@ -103,6 +103,7 @@ internal sealed partial class OpenTable
                 hand.Board.TopOfDiscards?.Code,
                 hand.Board.Discards.Count,
                 [.. hand.Board.Melds.Select(Laid)],
+                hand.JustLaid,
                 hand.CanUndo,
                 hand.TurnSeat != -1 && hand.CanAddToTheTable(hand.TurnSeat),
                 hand.TurnSeat != -1 && hand.CanTakeTheFinishingCard(hand.TurnSeat),

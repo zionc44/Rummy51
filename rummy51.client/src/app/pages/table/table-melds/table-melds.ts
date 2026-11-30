@@ -73,6 +73,9 @@ export class TableMelds {
   /** Whether pressing one of those places would do anything. */
   readonly offered = input(false);
 
+  /** Rule 11.4: the cards the turn now being played has put here. */
+  readonly justLaid = input<readonly number[]>([]);
+
   readonly chose = output<Fit>();
 
   readonly bought = output<Swap>();
@@ -106,6 +109,11 @@ export class TableMelds {
   /** Whether the picked card could join that meld at that end. */
   protected fitsAt(meld: number, end: MeldEnd): boolean {
     return this.fits().some((fit) => fit.meld === meld && fit.end === end);
+  }
+
+  /** Whether that card reached the table in the turn being played now. */
+  protected fresh(card: number): boolean {
+    return this.justLaid().includes(card);
   }
 
   /** Whether the card lying there is a joker the picked card could buy. */

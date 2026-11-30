@@ -70,6 +70,9 @@ public sealed partial class Hand
 
     /// <summary>Rule 3.5: what each restock came out as, in the order they happened.</summary>
     private readonly List<string> restocks = [];
+
+    /// <summary>Emptied by the next draw, so it outlives the turn that filled it.</summary>
+    private readonly HashSet<int> justLaid = [];
     private bool downBeforeThisTurn;
 
     /// <summary>

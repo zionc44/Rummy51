@@ -38,11 +38,32 @@
   margin-inline-start: calc(var(--laid) * -0.55);
 }
 
-.melds__card {
+// An image has no inside to hang anything in, and a card just laid is
+// marked. So the card lies in a box of its own and the box carries the
+// mark - and the box, not the card, is what the next card overlaps.
+.melds__slot {
+  position: relative;
   display: block;
   flex: none;
   inline-size: var(--laid);
   border-radius: 0.125rem;
+}
+
+.melds__card {
+  display: block;
+  inline-size: 100%;
+  border-radius: inherit;
+}
+
+// Rule 11.4. The bottom left corner, which is the one corner of a laid card
+// that nothing covers: a run overlaps each card on its right.
+.melds__slot--fresh::after {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  border-inline-end: calc(var(--laid) * 0.28) solid transparent;
+  border-block-end: calc(var(--laid) * 0.28) solid var(--felt-500);
+  content: '';
 }
 
 // A card that is not there yet, so it is drawn as one: the same size, in
@@ -73,7 +94,7 @@
 // A joker the picked card is standing in for. It stands up out of the run
 // the way a picked card stands up out of a hand, which is the same thing
 // said in the same way about a different place.
-.melds__card--buyable {
+.melds__slot--buyable {
   z-index: 2;
   translate: 0 -0.5rem;
   outline: 2px solid var(--felt-500);

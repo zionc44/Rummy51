@@ -84,6 +84,7 @@ public sealed record HandView(
     string? DiscardTop,
     int DiscardCount,
     IReadOnlyList<MeldView> Melds,
+    IReadOnlyList<int> JustLaid,
     bool CanUndo,
     bool CanAdd,
     bool CanTakeFinishing,

@@ -245,6 +245,9 @@ export interface HandView {
   readonly discardTop: string | null;
   readonly discardCount: number;
   readonly melds: readonly MeldView[];
+
+  /** Rule 11.4: what the turn now being played has put on the table. */
+  readonly justLaid: readonly number[];
   /** Rule 3.6. */
   readonly canUndo: boolean;
 

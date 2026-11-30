@@ -46,6 +46,7 @@ public sealed partial class Hand
 
         Board.Lay(meld);
         turn.Laid(Board.Melds.Count - 1);
+        Mark(meld.Cards);
 
         // From the back, so that taking one out does not move the places of
         // those still to be taken.
@@ -88,6 +89,7 @@ public sealed partial class Hand
         Board.Grow(meldAt, end, Owned(card, seat));
         hands[seat].RemoveAt(held);
         turn.Joined(meldAt, card);
+        Mark([card]);
 
         return true;
     }
@@ -129,7 +131,27 @@ public sealed partial class Hand
         hands[seat].RemoveAt(held);
         hands[seat].Add(joker);
         turn.Swapped(meldAt, at, card, joker);
+        Mark([card]);
 
         return true;
+    }
+
+    /// <summary>
+    /// Rule 11.4, as the table reads a turn happening. Asked of the board
+    /// rather than remembered, so that taking something back takes its mark
+    /// with it and <see cref="Undo"/> never has to know this is here.
+    /// </summary>
+    public IReadOnlyList<int> JustLaid =>
+        [.. Board.Melds
+            .SelectMany(meld => meld.Cards)
+            .Select(lying => lying.Id)
+            .Where(justLaid.Contains)];
+
+    private void Mark(IEnumerable<HeldCard> cards)
+    {
+        foreach (var card in cards)
+        {
+            justLaid.Add(card.Id);
+        }
     }
 }

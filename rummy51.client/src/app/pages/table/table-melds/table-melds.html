@@ -15,19 +15,26 @@
       }
       @for (card of meld.cards; track card.id; let place = $index) {
         <!-- A joker the picked card is standing in for stands up out of the
-             run, which is the same thing a picked card does in a hand. -->
-        <img
-          class="melds__card"
-          [class.melds__card--buyable]="buyable(at, place)"
-          [attr.data-id]="card.id"
-          [attr.role]="forSale(at, place) ? 'button' : null"
-          [attr.tabindex]="forSale(at, place) ? 0 : null"
-          [attr.aria-label]="buyable(at, place) ? ('table.buyJoker' | translate) : null"
-          [src]="picture(card.code)"
-          alt=""
-          (click)="buy(at, place)"
-          (keydown.enter)="buy(at, place)"
-        />
+             run, which is the same thing a picked card does in a hand. The
+             card is wrapped because the mark on a fresh one cannot hang off
+             an image: a replaced element has nothing to hang it on. -->
+        <span
+          class="melds__slot"
+          [class.melds__slot--buyable]="buyable(at, place)"
+          [class.melds__slot--fresh]="fresh(card.id)"
+        >
+          <img
+            class="melds__card"
+            [attr.data-id]="card.id"
+            [attr.role]="forSale(at, place) ? 'button' : null"
+            [attr.tabindex]="forSale(at, place) ? 0 : null"
+            [attr.aria-label]="buyable(at, place) ? ('table.buyJoker' | translate) : null"
+            [src]="picture(card.code)"
+            alt=""
+            (click)="buy(at, place)"
+            (keydown.enter)="buy(at, place)"
+          />
+        </span>
       }
       @if (fitsAt(at, 'back')) {
         <button
