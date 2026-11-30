@@ -404,6 +404,13 @@ no secret, a deck of one colour looking only like a printer's mistake.
 **11.6** The deal is shown pass by pass: how many cards went where, and never
 which.
 
+**11.7** A hand that is over is shown. Every hand still being held when it
+ended is laid out for the table, 11.1 holding while there are cards to play
+and not past the moment there are none: a score says what somebody's cards
+cost them and never what they were, and the table has just paid for them.
+The question 9.3 asks is not asked until the table has been given the time
+to read it.
+
 ## 12. A redeal
 
 **12.1** A player may offer the table a redeal, on their turn, after taking

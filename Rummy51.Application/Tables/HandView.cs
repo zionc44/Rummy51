@@ -76,6 +76,8 @@ public sealed record HandView(
     IReadOnlyList<bool> SeenTheRestock,
     IReadOnlyList<int> Scores,
     IReadOnlyList<int> Places,
+    Shown Shown,
+    IReadOnlyList<IReadOnlyList<string>> HeldAtTheEnd,
     Doubling Doubling,
     Standing Standing,
     IReadOnlyList<bool?> Staying,

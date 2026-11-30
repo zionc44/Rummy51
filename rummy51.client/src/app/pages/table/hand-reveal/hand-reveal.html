@@ -1,0 +1,31 @@
+<div class="reveal">
+  <div class="reveal__panel" role="alertdialog" aria-modal="true">
+    <p class="reveal__title">{{ 'table.whatTheyHeld' | translate }}</p>
+
+    @for (row of rows(); track row.name) {
+      <div class="reveal__row">
+        <p class="reveal__name" [class.reveal__name--mine]="row.mine">
+          {{ row.mine ? ('table.yourHand' | translate) : row.name }}
+        </p>
+
+        <!-- A line of cards and not writing, so it reads left to right in
+             every language: each card is covered on its right, where its
+             index is not. -->
+        @if (row.cards.length) {
+          <div class="reveal__cards">
+            @for (card of row.cards; track $index) {
+              <img class="reveal__card" [src]="picture(card)" alt="" />
+            }
+          </div>
+        } @else {
+          <p class="reveal__empty">{{ 'table.handEmpty' | translate }}</p>
+        }
+      </div>
+    }
+
+    <button type="button" class="btn-primary reveal__ok" (click)="closed.emit()">
+      {{ 'common.ok' | translate }}
+      <span class="reveal__left" [class.reveal__left--urgent]="left() <= 3">{{ left() }}</span>
+    </button>
+  </div>
+</div>

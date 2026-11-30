@@ -4,6 +4,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { AuthService } from '../../core/auth/auth-service';
 import { LobbyConnection } from '../../core/lobby/lobby-connection';
 import { HandResult } from './hand-result/hand-result';
+import { HandReveal } from './hand-reveal/hand-reveal';
 import { TableStanding } from './table-standing/table-standing';
 import { ArrangedHand } from '../../core/cards/arranged-hand';
 import { Fit, Swap } from '../../core/cards/card';
@@ -21,6 +22,7 @@ import { Moves } from './moves';
 import { Reading } from './reading';
 import { Reckoning } from './reckoning';
 import { Seating } from './seating';
+import { Showing } from './showing';
 import { CardMove, CardRelease } from './player-hand/hand-drag';
 import { PlayerHand } from './player-hand/player-hand';
 import { TableCut } from './table-cut/table-cut';
@@ -55,6 +57,7 @@ const CardOwed = 'TakenCardStillHeld';
   imports: [
     TranslatePipe,
     HandResult,
+    HandReveal,
     Notice,
     PageShell,
     PlayerHand,
@@ -198,6 +201,14 @@ export class Table implements OnDestroy {
   protected readonly reckoning = new Reckoning(
     this.hand,
     this.table,
+    this.seating.seats,
+    this.seating.ownSeat,
+    this.moves,
+  );
+
+  /** Rule 11.7: what the table is shown of the hand before it is asked anything. */
+  protected readonly showing = new Showing(
+    this.hand,
     this.seating.seats,
     this.seating.ownSeat,
     this.moves,

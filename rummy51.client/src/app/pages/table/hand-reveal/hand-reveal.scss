@@ -1,0 +1,99 @@
+// Over everything, as the result window is: the hand is over and nothing
+// behind this is worth reaching for.
+.reveal {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(2 44 34 / 0.85);
+  padding: var(--page-gutter);
+}
+
+.reveal__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  inline-size: 100%;
+  max-inline-size: 24rem;
+  max-block-size: 100%;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--felt-900);
+  padding: 1rem;
+  text-align: center;
+}
+
+.reveal__title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.reveal__row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  align-items: center;
+}
+
+.reveal__name {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+}
+
+.reveal__name--mine {
+  color: var(--felt-500);
+  font-weight: 700;
+}
+
+// Left to right, as a hand is laid and for the same reason: the index a
+// card is known by is printed in its top left corner, so a card has to be
+// covered on its right and not on its left.
+.reveal__cards {
+  display: flex;
+  direction: ltr;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.reveal__card {
+  display: block;
+  flex: none;
+  inline-size: 1.75rem;
+  border-radius: 0.125rem;
+
+  & + & {
+    margin-inline-start: -0.5rem;
+  }
+}
+
+.reveal__empty {
+  margin: 0;
+  color: var(--felt-500);
+  font-size: 0.8125rem;
+}
+
+.reveal__ok {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: center;
+  margin-block-start: 0.25rem;
+}
+
+.reveal__left {
+  min-inline-size: 1.25rem;
+  border-radius: var(--radius-pill);
+  background: rgb(0 0 0 / 0.25);
+  padding-inline: 0.375rem;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.reveal__left--urgent {
+  background: var(--danger);
+}

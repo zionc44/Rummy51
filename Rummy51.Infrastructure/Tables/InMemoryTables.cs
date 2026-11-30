@@ -155,6 +155,9 @@ public sealed partial class InMemoryTables(
     public Result<HandView> ReadTheHand(Guid tableId, Guid playerId) =>
         Move(tableId, playerId, (table, seat) => table.ReadTheHand(seat), Refused("CannotRead"));
 
+    public Result<HandView> ReadTheHands(Guid tableId, Guid playerId) =>
+        Move(tableId, playerId, (table, seat) => table.ReadTheHands(seat), Refused("CannotReadTheHands"));
+
     public Result<HandView> GiveUpTheChair(Guid tableId, Guid playerId) =>
         Move(
             tableId,

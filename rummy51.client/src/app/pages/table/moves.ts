@@ -96,6 +96,11 @@ export class Moves {
     this.send(this.tables.readTheHand(this.tableId()));
   }
 
+  /** Rule 11.7. */
+  readTheHands(): void {
+    this.send(this.tables.readTheHands(this.tableId()));
+  }
+
   /** Rule 9.6. */
   giveUpTheChair(): void {
     this.send(this.tables.giveUpTheChair(this.tableId()));

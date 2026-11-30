@@ -108,6 +108,11 @@ export class TableService {
     return this.http.post<HandView>(`${API}/${tableId}/read`, {}).pipe(failWithApiErrors());
   }
 
+  /** Rule 11.7. */
+  readTheHands(tableId: string): Observable<HandView> {
+    return this.http.post<HandView>(`${API}/${tableId}/hands`, {}).pipe(failWithApiErrors());
+  }
+
   /** Rule 9.6. */
   giveUpTheChair(tableId: string): Observable<HandView> {
     return this.http.post<HandView>(`${API}/${tableId}/chair`, {}).pipe(failWithApiErrors());

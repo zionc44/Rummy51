@@ -78,6 +78,9 @@ export interface LobbyTable {
   readonly started: boolean;
 }
 
+/** Rule 11.7, and mirrors Shown on the server, which sends the name. */
+export type Shown = 'nothing' | 'board' | 'hands';
+
 /** Mirrors HandPhase on the server, which sends the name rather than the ordinal. */
 export type HandPhase =
   | 'cutting'
@@ -225,6 +228,12 @@ export interface HandView {
 
   /** Rule 8.3, by seat. Empty alongside empty scores. */
   readonly places: readonly number[];
+
+  /** Rule 11.7. */
+  readonly shown: Shown;
+
+  /** Rule 11.7, by seat, and empty at every moment rule 11.1 covers. */
+  readonly heldAtTheEnd: readonly (readonly string[])[];
 
   /** Rule 8.2, broken out so a score can say why it is what it is. */
   readonly doubling: Doubling;

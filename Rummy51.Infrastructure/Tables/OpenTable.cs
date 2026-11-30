@@ -50,6 +50,7 @@ internal sealed partial class OpenTable
         handsPlayed = new int[request.Seats];
         outAfterHand = new int[request.Seats];
         readIt = new bool[request.Seats];
+        readTheHands = new bool[request.Seats];
     }
 
     public Guid Id { get; }
@@ -246,6 +247,13 @@ internal sealed partial class OpenTable
         if (hand is null || !countdown.HasRunOut)
         {
             return false;
+        }
+
+        // Rule 11.7 before anything else, the hand being over and nothing
+        // else being waited for while it is read.
+        if (ShowTheNextThing())
+        {
+            return true;
         }
 
         // Read before anything below moves the hand on, because what the

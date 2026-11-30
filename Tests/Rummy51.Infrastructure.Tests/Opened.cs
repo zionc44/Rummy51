@@ -136,7 +136,22 @@ internal sealed class Opened
     /// every hand that ends this way is doubled. Nothing here asserts a
     /// figure for that reason - what a hand is worth is the domain's.
     /// </summary>
+    /// <summary>
+    /// The hand taken, and rule 11.7's showing run out, which is where a
+    /// test about what the table does next begins. The showing itself is
+    /// <see cref="ShowTheHand"/>.
+    /// </summary>
     public Opened GoOut()
+    {
+        ShowTheHand();
+        Tick(Turns.BoardShownSeconds);
+        Tick(Turns.HandsShownSeconds);
+
+        return this;
+    }
+
+    /// <summary>The hand taken, and the table looking at it. Rule 11.7.</summary>
+    public Opened ShowTheHand()
     {
         var seat = Hand.TurnSeat;
         var player = Who(seat);

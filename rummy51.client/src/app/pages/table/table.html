@@ -168,8 +168,24 @@
         />
       }
 
+      <!-- Rule 11.7: the hands, once there is nothing left to play them
+           for. The board before it is this window not being here yet, the
+           foot of the board already saying who took the hand. -->
+      @if (showing.hands()) {
+        <app-hand-reveal
+          [rows]="showing.rows()"
+          [left]="asking.secondsLeft()"
+          (closed)="showing.readTheHands()"
+        />
+      }
+
       <!-- Rules 8.3 and 9.3: how it came out, and the one question left. -->
-      @if (hand.phase === 'finished' && hand.scores.length && !reckoning.done()) {
+      @if (
+        hand.phase === 'finished' &&
+        hand.scores.length &&
+        !reckoning.done() &&
+        !showing.covered()
+      ) {
         <app-hand-result
           [rows]="reckoning.results()"
           [winner]="reckoning.winnerName()"

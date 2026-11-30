@@ -84,6 +84,8 @@ internal sealed partial class OpenTable
                 hand.SeenTheRestock,
                 hand.Scores,
                 hand.Places,
+                Shown,
+                HeldAtTheEnd,
                 Doubled(hand),
                 // Copied, not handed over: these arrays belong to the game
                 // and go on changing, and a view is what was true when it

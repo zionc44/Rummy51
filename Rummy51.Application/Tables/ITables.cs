@@ -57,6 +57,9 @@ public interface ITables
     /// <summary>Read what the hand came to, and ready for the next.</summary>
     Result<HandView> ReadTheHand(Guid tableId, Guid playerId);
 
+    /// <summary>Rule 11.7.</summary>
+    Result<HandView> ReadTheHands(Guid tableId, Guid playerId);
+
     /// <summary>Rule 12.6.</summary>
     Result<HandView> Keep(Guid tableId, Guid playerId, IReadOnlyList<int> cardIds);
 

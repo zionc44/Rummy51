@@ -152,6 +152,13 @@ public class TablesController(
     public Task<IActionResult> ReadTheHand(Guid tableId) =>
         MoveAsync(tableId, playerId => tables.ReadTheHand(tableId, playerId));
 
+    /// <summary>Rule 11.7.</summary>
+    [HttpPost("{tableId:guid}/hands")]
+    [ProducesResponseType<HandView>(StatusCodes.Status200OK)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status409Conflict)]
+    public Task<IActionResult> ReadTheHands(Guid tableId) =>
+        MoveAsync(tableId, playerId => tables.ReadTheHands(tableId, playerId));
+
     /// <summary>Rule 9.6.</summary>
     [HttpPost("{tableId:guid}/chair")]
     [ProducesResponseType<HandView>(StatusCodes.Status200OK)]

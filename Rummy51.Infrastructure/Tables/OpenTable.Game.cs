@@ -96,16 +96,15 @@ internal sealed partial class OpenTable
         Count(ended);
         KnockOutWhoeverCrossed();
 
-        if (!TheGameIsOver)
+        if (TheGameIsOver)
         {
-            showing = true;
-            Wait(turns.BetweenHandsSeconds);
-
-            return;
+            // Written down as the hand ends and not when the showing is
+            // over: what the game came to is settled either way, and a
+            // table that went while it was being read would take it.
+            NoteTheGameEnded();
         }
 
-        NoteTheGameEnded();
-        AskWhoIsStaying();
+        ShowTheHand();
     }
 
     /// <summary>

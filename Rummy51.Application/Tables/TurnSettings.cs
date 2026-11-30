@@ -28,6 +28,12 @@ public sealed class TurnSettings
     /// </summary>
     public int BetweenHandsSeconds { get; init; } = 15;
 
+    /// <summary>Rule 11.7: the board as the last turn left it, uncovered.</summary>
+    public int BoardShownSeconds { get; init; } = 5;
+
+    /// <summary>Rule 11.7: what everybody was holding, which takes reading.</summary>
+    public int HandsShownSeconds { get; init; } = 15;
+
     /// <summary>
     /// Long enough to read who agreed and who refused, which rule 12.4 puts
     /// in front of everybody before anything moves.
