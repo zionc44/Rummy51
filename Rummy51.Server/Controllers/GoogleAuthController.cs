@@ -30,6 +30,12 @@ public class GoogleAuthController(
             GoogleDefaults.AuthenticationScheme,
             Url.Action(nameof(Callback)));
 
+        // Without this Google answers from whatever session the browser
+        // already holds, showing nobody a screen - so the second person at
+        // a shared machine is signed in as the first and never sees it
+        // happen. The chooser is the only thing that asks.
+        properties.SetParameter(GoogleChallengeProperties.PromptParameterKey, "select_account");
+
         return Challenge(properties, GoogleDefaults.AuthenticationScheme);
     }
 
