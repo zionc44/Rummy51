@@ -507,6 +507,25 @@ page shell asks for: a card below the fold is a card nobody can reach. So
 the board does not grow to hold more - what gives way as it fills is the
 size of the cards laid on it.
 
+A card laid carries a small green triangle in its bottom left corner -
+the one corner a laid card never loses, a run covering each card on its
+right. It lights as the card lands and goes out when the next player
+draws, so the table can read what the last turn did while the next one is
+being thought about. The hand keeps the numbers and the board answers for
+them, which is why taking a meld back takes its marks with it and nothing
+in `Hand.Undo.cs` knows any of this exists.
+
+A hand that ends is shown before the table is asked anything: the board
+as the last turn left it, and then what everybody was still holding -
+which is 11.7, and the one place in the game where 11.1 lets go. Five
+seconds and fifteen, and either ends early once everybody watching has
+pressed through it. The stages are the table's own and not each screen's,
+and that is the whole of why they are in `OpenTable.Showing.cs`: a screen
+keeping its own clock would have the table's running underneath it, and
+10.8 reads a clock run out as a seat given up, so whoever read the hands
+would have paid for reading them. The cards reach a client only while the
+hands are being shown and at no other moment.
+
 A hand that ends is counted. Chapter 8 scores it, chapter 12's agreed
 redeal and 6.6's rummy double it, and 8.3 places everybody - the winner
 always first, since only their score is a minus, and equal scores sharing
@@ -567,8 +586,8 @@ registration — it cannot require a credential, so that and the rate limit
 are its only protection — and a mail sender, which unblocks password reset,
 email confirmation and changing an address.
 
-All four suites are written, a sitting at a time. `dotnet test` runs 332
-of them - 179 over the rules, 111 over the tables and the lockout, and 42
+All four suites are written, a sitting at a time. `dotnet test` runs 344
+of them - 184 over the rules, 118 over the tables and the lockout, and 42
 over the pipeline
 - and `npm test` 142 more over the client's `core/`. Every test is named
 after the rule it holds the code to. The server's suites live under
