@@ -17,10 +17,19 @@ Contabo Cloud VPS 4 recommended below - bought for twelve months rather
 than one, which was the owner's call. Ubuntu 24.04, Docker from Docker's
 own repository, and nothing else installed by hand.
 
-- SSH takes keys and nothing else (`/etc/ssh/sshd_config.d/00-keys-only.conf`).
-  The root password still opens the console in Contabo's panel, which is
-  the way back in if every key is lost, and a key for a new machine is
-  added through the same panel, behind its two-factor login.
+- SSH takes keys and nothing else (`/etc/ssh/sshd_config.d/00-keys-only.conf`),
+  and a key for a new machine is added through Contabo's panel, behind its
+  two-factor login.
+- The way back in if every key is lost is the console, and the console is
+  VNC rather than a page in the panel: the panel hands out an address on a
+  gateway of theirs and a password of its own, and you bring a VNC client.
+  What it opens is the machine's own `login:`, which `sshd` has no say over
+  - so the root password is the one password that still gets in anywhere,
+  and it is worth the length of something nobody has to type. It is kept
+  switched off; turning it on wants a new password and a reboot, because
+  VNC's authentication is DES over eight characters and the session behind
+  it would carry that root password in clear. A network that lets out
+  nothing but 80 and 443 cannot reach it in any case.
 - `ufw` lets in 22, 80 and 443, the last over UDP as well for HTTP/3.
   Docker writes its own firewall rules ahead of ufw's, which is why the
   database is published on loopback alone.
