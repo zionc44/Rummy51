@@ -52,7 +52,11 @@ public static class DependencyInjection
         services.TryAddSingleton(TimeProvider.System);
 
         services.AddMemoryCache();
-        services.AddSingleton<UnknownAddressLockout>();
+
+        // Scoped, although what it counts outlives a request: the counts are
+        // the memory cache's and not its own, and a singleton of this cannot
+        // hold Identity's scoped normalizer.
+        services.AddScoped<UnknownAddressLockout>();
         services.AddScoped<PlayerSignIn>();
         services.AddScoped<IPlayerAccountService, PlayerAccountService>();
         services.AddScoped<IExternalLoginService, ExternalLoginService>();
