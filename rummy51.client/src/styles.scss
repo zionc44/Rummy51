@@ -13,9 +13,14 @@
 html,
 body {
   height: 100%;
-  // Declined so that dragging a card near an edge is not read as a swipe
-  // back through history, and pulling one downwards is not read as a
-  // request to reload the page.
+}
+
+// Declined at the table only, so that dragging a card near an edge is not
+// read as a swipe back through history, and pulling one downwards is not
+// read as a request to reload the page. Everywhere else a pull reloads, as
+// on any other site.
+html:has(app-table),
+html:has(app-table) body {
   overscroll-behavior: none;
 }
 
