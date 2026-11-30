@@ -65,7 +65,11 @@ export class MeldJourney {
       this.send(card ?? unseen, this.was.get(id) ?? hidden, card ? undefined : hidden);
     }
 
-    if (this.waiting.length > 0) {
+    // What is in the air and what waits to be seen again are not the same
+    // set. A card going into a hand nobody may look at hides nothing, so a
+    // move made only of those - which is what taking back a run is, watched
+    // from another seat - would leave its copies up for ever.
+    if (this.flight.flying) {
       this.landing = window.setTimeout(() => this.land(), Travel);
     }
   }

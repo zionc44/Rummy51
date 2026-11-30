@@ -36,6 +36,11 @@ export class Flight {
     return element;
   }
 
+  /** Whether anything is still up there. */
+  get flying(): boolean {
+    return this.inAir.length > 0;
+  }
+
   /** The real cards are where they belong by now, so the copies can go. */
   landAll(): void {
     this.inAir.splice(0).forEach((element) => element.remove());
